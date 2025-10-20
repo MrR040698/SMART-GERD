@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERD Teens - Aplikasi untuk Remaja</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #e0f7fa; color: #00695c; margin: 0; padding: 20px; }
+        .header { text-align: center; background: #4db6ac; color: white; padding: 10px; border-radius: 10px; }
+        .tip { background: white; padding: 15px; margin: 10px 0; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .log-form { background: white; padding: 15px; margin: 10px 0; border-radius: 10px; }
+        button { background: #26a69a; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #00897b; }
+        #gejalaLog { margin-top: 10px; background: #f0f0f0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌟 GERD Teens 🌟</h1>
+        <p>Selamat datang! Mari kelola GERD-mu dengan fun!</p>
+    </div>
+
+    <div class="tip">
+        <h2>Tip Harian:</h2>
+        <p>Hindari makan pedas malam hari. Coba minum air hangat setelah makan untuk kurangi asam lambung!</p>
+        <p>Streak-mu: <span id="streak">0 hari</span> 🏆</p>
+    </div>
+
+    <div class="log-form">
+        <h3>Log Gejala Hari Ini</h3>
+        <label>Makanan yang dimakan:</label><br>
+        <input type="text" id="makanan" placeholder="e.g., nasi goreng"><br><br>
+        <label>Gejala (1-10):</label><br>
+        <input type="range" id="skala" min="1" max="10" value="5"><span id="nilai">5</span><br><br>
+        <button onclick="simpanLog()">Simpan Log</button>
+        <div id="gejalaLog"></div>
+    </div>
+
+    <div class="tip">
+        <h3>Edukasi Cepat:</h3>
+        <p>GERD adalah saat asam lambung naik ke kerongkongan. Gejala: dada panas, mual. Tips remaja: Makan kecil-kecil, jangan rebahan setelah makan!</p>
+        <button onclick="tampilQuiz()">Coba Quiz!</button>
+    </div>
+
+    <script>
+        let streak = 0;
+        let logs = [];
+
+        // Update streak (simulasi)
+        document.getElementById('streak').innerText = streak + ' hari';
+
+        // Log gejala
+        document.getElementById('skala').oninput = function() {
+            document.getElementById('nilai').innerText = this.value;
+        };
+
+        function simpanLog() {
+            const makanan = document.getElementById('makanan').value;
+            const skala = document.getElementById('skala').value;
+            if (makanan) {
+                logs.push({ makanan, skala });
+                document.getElementById('gejalaLog').innerHTML += `<p>Makan: ${makanan} | Gejala: ${skala}/10</p>`;
+                streak++;
+                document.getElementById('streak').innerText = streak + ' hari';
+                alert('Log disimpan! Kamu hebat! 🚀');
+                document.getElementById('makanan').value = '';
+            } else {
+                alert('Isi makanan dulu ya!');
+            }
+        }
+
+        function tampilQuiz() {
+            const jawaban = prompt('Quiz: Makanan apa yang aman untuk GERD? a) Cokelat b) Pisang');
+            if (jawaban.toLowerCase() === 'b') {
+                alert('Benar! Pisang netral dan enak. +1 poin!');
+                streak++;
+                document.getElementById('streak').innerText = streak + ' hari';
+            } else {
+                alert('Salah! Hindari cokelat, pilih pisang atau oatmeal.');
+            }
+        }
+    </script>
+</body>
+</html>
